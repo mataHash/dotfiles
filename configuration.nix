@@ -11,7 +11,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.kernelPackages = pkgs.linuxKernel.packages.linux_7_1;
+  boot.kernelPackages = pkgs.linuxKernel.packages.linux_7_3;
   networking.hostName = "nixos";
 
   networking.networkmanager.enable = true;
@@ -86,6 +86,7 @@
     imv
     librsvg
     zathura
+    poppler-utils
     texliveSmall
     git
     w3m
@@ -101,6 +102,7 @@
     ripgrep
     fd
     keepassxc
+    godot
     tree-sitter
     ollama-cuda
     gcc
@@ -138,17 +140,12 @@
     yq
   ];
 
-  # Some programs need SUID wrappers, can be configured further or are
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
+  programs.gnupg.agent = {
+    enable = true;
+    enableSSHSupport = false;
+  };
 
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
+  services.openssh.enable = false;
 
   system.stateVersion = "26.05";
 }

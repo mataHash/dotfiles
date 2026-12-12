@@ -718,7 +718,13 @@ do
 
 		hls = {},
 		vue_ls = {},
-		astro = {},
+		astro = {
+			init_options = {
+				typescript = {
+					tsdk = vim.env.TYPESCRIPT_TS_LIB,
+				},
+			},
+		},
 		lua_ls = {
 			on_init = function(client)
 				client.server_capabilities.documentFormattingProvider = false -- Disable formatting (formatting is done by stylua)
