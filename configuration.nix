@@ -85,6 +85,7 @@
     kdePackages.kdenlive
     imv
     librsvg
+    inkscape
     zathura
     poppler-utils
     texliveSmall
