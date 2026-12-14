@@ -36,8 +36,6 @@
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
 
-  hardware.nvidia-container-toolkit.enable = true;
-
   users.users.mata = {
     isNormalUser = true;
     extraGroups = ["networkmanager" "wheel" "kvm" "input" "docker"];
@@ -69,6 +67,7 @@
   environment.systemPackages = with pkgs; [
     config.boot.kernelPackages.perf
     tree
+    man-pages
     act
     bc
     wget
@@ -105,7 +104,6 @@
     keepassxc
     godot
     tree-sitter
-    ollama-cuda
     gcc
     clang-tools
     clang
@@ -116,7 +114,6 @@
     stylua
     gnumake
     unzip
-    markdownlint-cli
     grim
     slurp
     fastfetch
