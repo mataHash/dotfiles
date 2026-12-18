@@ -51,6 +51,7 @@
     xwayland.enable = true;
     withUWSM = true;
   };
+  programs.starship.enable = true;
 
   services.libinput.enable = true;
   services.displayManager.ly = {
