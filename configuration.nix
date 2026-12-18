@@ -66,7 +66,8 @@
     _JAVA_AWT_OBNX_WM_NONREPARENTING = "1";
   };
   environment.systemPackages = with pkgs; [
-    config.boot.kernelPackages.perf
+    clamav
+    perf
     tree
     man-pages
     act
@@ -145,6 +146,8 @@
   };
 
   services.openssh.enable = false;
+  services.clamav.daemon.enable = true;
+  services.clamav.updater.enable = true;
 
   system.stateVersion = "26.05";
 }
